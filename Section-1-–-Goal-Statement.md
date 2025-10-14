@@ -1,7 +1,3 @@
-Perfect — let’s refine **Section 1** into the same consistent **GitHub Wiki `##` / `###` format** (so it matches your Section 2–4 layout).
-You can copy-paste this block directly into your GitHub Wiki — it will render cleanly without tables breaking or headers disappearing.
-
----
 
 ## Section 1: GOAL STATEMENT
 
