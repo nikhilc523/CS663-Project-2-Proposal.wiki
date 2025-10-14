@@ -103,20 +103,5 @@ Posture/Fall Algorithm
 | **Emergency SMS** | Text message sent via SmsManager: “⚠️ Fall detected at 3:42 PM – Location: 37.7749° N, 122.4194° W – Map link.” |
 | **Logs & Analytics** | Daily posture score, slouch duration, fall history with timestamps. |
 
-### User Interfaces (Example)
-
-- **Live Camera Feed:** Pose overlay + metrics (Angle 8°, FPS 30).  
-- 🧍‍♂️ **Posture Screen:** Displays current angle and nudging status.  
-- ⚠️ **Fall Detected Screen:** Countdown + emergency prompt.  
-- ⚙️ **Settings:** Add contacts, set countdown duration, enable vibration/voice.  
-- 📊 **Logs:** Scrollable list of posture/fall events.  
-
-### Output Examples
-
-| Mode | Visual Example | Description |
-|-------|----------------|-------------|
-| **Posture Monitoring** | images/output-posture.png | User shown live pose + angle feedback. |
-| **Fall Detected** | images/output-alert.png | Countdown dialog before SMS alert. |
-| **Emergency Sent** | images/output-sms.png | Message confirmation to caregiver. |
 
 ---
