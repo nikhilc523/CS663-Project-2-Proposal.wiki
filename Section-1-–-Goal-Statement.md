@@ -81,14 +81,6 @@ Body Keypoints (x, y, confidence)
 Posture/Fall Algorithm
 ```
 
-### Example Input Images
-
-| Scene | Description |
-|--------|--------------|
-| images/input-upright.png | Senior standing upright — posture “Good”. |
-| images/input-slouch.png | Senior leaning forward — posture “Warning”. |
-| images/input-fall.png | Sequence of fall frames used for training and testing. |
-
 ---
 
 # Section 1.2 – Output
