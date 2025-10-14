@@ -44,24 +44,6 @@ The app is developed using **Jetpack Compose** and follows **Material Design** p
 
 ---
 
-### Accessibility Features
-
-* **High-contrast theme:** Large fonts and clear color coding for warnings.
-* **Audio feedback:** TextToSpeech announces key events like “Fall detected” or “Good posture.”
-* **Haptic feedback:** Single buzz for posture alerts, triple buzz for falls.
-* **Dynamic text scaling:** Supports Android system-wide font size adjustments.
-* **Simplified navigation:** Minimal buttons and large interactive targets.
-
----
-
-### GUI Implementation Notes
-
-* Developed with **Jetpack Compose** and **Material 3 Design Components**.
-* Uses **Canvas** overlay for drawing pose landmarks and stick figures.
-* Integrates **LiveData / StateFlow** to update UI reactively based on pose model outputs.
-* Incorporates **CameraX PreviewView** and **ImageAnalysis** pipelines for live inference.
-
----
 
 ### Example GUI Diagrams
 
@@ -72,6 +54,10 @@ images/gui-home.png
 ```
 
 *(Home screen showing live camera feed and pose overlay.)*
+<img width="416" height="571" alt="Screenshot 2025-10-14 at 1 39 24 AM" src="https://github.com/user-attachments/assets/2102bb65-842b-4af6-b06f-e912914ffd73" />
+<img width="312" height="574" alt="Screenshot 2025-10-14 at 1 39 19 AM" src="https://github.com/user-attachments/assets/09c587cd-8afd-4d2c-8d98-e6cf0674b268" />
+<img width="380" height="579" alt="Screenshot 2025-10-14 at 1 39 13 AM" src="https://github.com/user-attachments/assets/5362719c-5690-4c9a-ab4d-bcd36ee76985" />
+<img width="306" height="573" alt="Screenshot 2025-10-14 at 1 39 08 AM" src="https://github.com/user-attachments/assets/6cf83f45-dad5-4e0b-aeb0-51328bf45bfc" />
 
 ```
 images/gui-alert.png
@@ -87,11 +73,3 @@ images/gui-settings.png
 
 ---
 
-### Summary
-
-This section defines the user interface design and interaction model of the posture monitoring and fall detection app.
-The GUI emphasizes **clarity, accessibility, and real-time feedback**, ensuring usability for senior users while maintaining responsive and privacy-preserving on-device functionality.
-
----
-
-Would you like me to generate **Section 5 (References + Appendix format for GitHub Wiki)** next so your entire proposal is ready for upload?
