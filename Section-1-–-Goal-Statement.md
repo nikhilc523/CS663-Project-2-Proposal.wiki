@@ -1,6 +1,4 @@
 
-## Section 1: GOAL STATEMENT
-
 ### Problem Description
 
 Falls are one of the leading causes of injury among senior citizens. Traditional fall-detection systems rely on wearable sensors that need charging, calibration, and user compliance.
