@@ -14,10 +14,10 @@
 
 ## 📚 Table of Contents
 
-- [💡 Section 1 – Goal Statement](./Section-1-–-Goal-Statement)  
-- [⚙️ Section 2 – Development Platform and Target AVD](./Section2_Development_Platform)  
-- [🤖 Section 3 – Algorithms](./Section-1-–-Goal-Statement)  
-- [🤖 Section 4 – GUI interface](./Algo)  
+- [Section 1 – Goal Statement](./Section-1-–-Goal-Statement)  
+- [Section 2 – Development Platform and Target AVD](./Section-2:-DEVELOPMENT-PLATFORM-&-TARGET-AVD---DEVICE)  
+- [Section 3 – Algorithms](./Section-1-–-Goal-Statement)  
+- [Section 4 – GUI interface](./Algo)  
 
 
 ---
