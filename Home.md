@@ -16,7 +16,7 @@
 
 - [💡 Section 1 – Problem Motivation & Input/Output Overview](./Section1_Problem_Motivation)  
 - [⚙️ Section 2 – Development Platform and Target AVD / Device](./Section2_Development_Platform)  
-- [🤖 Section 3 – Algorithms](./Section3_Algorithms)  
+- [🤖 Section 3 – Algorithms](./Section 4: GUI INTERFACE)  
 - [🤖 Section 4 – GUI](./Algo)  
 
 
