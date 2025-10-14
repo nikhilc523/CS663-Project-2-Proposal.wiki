@@ -1,3 +1,5 @@
+# 🤖 Section 3 – Algorithms
+
 ## 3.1 🧭 Overview
 
 Our mobile system uses a combination of **pose estimation**, **temporal analysis**, and **multi-sensor fusion** to perform posture monitoring and fall detection directly on a smartphone.
@@ -43,9 +45,10 @@ All inferences run asynchronously via `Interpreter.runForMultipleInputsOutputs()
 **Key output:** 17–33 body landmarks (x, y, confidence) normalized to [0, 1].
 
 **Torso tilt equation:**
-\[
-\alpha = \arctan\left(\frac{y_{neck} - y_{hip}}{x_{neck} - x_{hip}}\right) \times \frac{180}{\pi}
-\]
+
+$$
+\alpha = \arctan\!\left(\frac{y_{\text{neck}} - y_{\text{hip}}}{x_{\text{neck}} - x_{\text{hip}}}\right) \cdot \frac{180}{\pi}
+$$
 
 ### Fine-Tuning (Extra Credit A + D)
 - Re-train MoveNet and RTMPose on a custom 2,000-frame dataset of staged falls and posture variations.  
@@ -65,9 +68,10 @@ Posture is derived from **torso tilt** and **shoulder symmetry**.
 | >20° | Severe Slouch | Red alert + TTS “Sit upright” |
 
 **Smoothing filter:**
-\[
-\hat{\theta}(t) = \lambda \theta(t) + (1 - \lambda)\hat{\theta}(t - 1), \quad \lambda = 0.7
-\]
+
+$$
+\hat{\theta}(t) = \lambda\,\theta(t) + (1-\lambda)\,\hat{\theta}(t-1), \quad \lambda = 0.7
+$$
 
 **Accessibility outputs**
 - Vibrator API pattern: long-short-short  
@@ -83,9 +87,9 @@ A fall occurs when the following three stages are satisfied within ≈ 2 s:
 
 | Stage | Condition | Typical Value |
 |--------|------------|----------------|
-| Rapid Descent | v(t) < -V_min | V_min = 0.28 norm/s |
-| Orientation Flip | α(t) ≥ 65° | torso horizontal |
-| Stillness | Δp small | — |
+| Rapid Descent | $v(t) < -V_{\min}$ | $V_{\min} = 0.28$ norm/s |
+| Orientation Flip | $\alpha(t) \ge 65^{\circ}$ | torso horizontal |
+| Stillness | $\Delta p$ small | — |
 
 **Kotlin snippet:**
 ```kotlin
@@ -104,25 +108,26 @@ Accuracy: ~95% (validation)
 Export to `.tflite` for **hybrid use**: rules + ML re-score.
 
 ### c. Confidence Scoring
-\[
-c = \frac{1}{3}\left[
-\sigma\left(\frac{-v - V_{min}}{s_v}\right) +
-\sigma\left(\frac{\alpha - 65}{s_\alpha}\right) +
-\sigma\left(\frac{0.02 - m}{s_m}\right)
-\right]
-\]
 
-Trigger alert when **c > 0.8**.
+$$
+c = \tfrac{1}{3}\left[
+\sigma\!\left(\frac{-v - V_{\min}}{s_v}\right) +
+\sigma\!\left(\frac{\alpha - 65}{s_{\alpha}}\right) +
+\sigma\!\left(\frac{0.02 - m}{s_m}\right)
+\right]
+$$
+
+Trigger alert when **$c > 0.8$**.
 
 ---
 
 ## 3.5 ⌚ IMU Sensor Fusion (Wear OS Integration – Extra Credit C)
 
-When a visual fall candidate is detected at time t₀, request the last 2–3 s of IMU data:
+When a visual fall candidate is detected at time $t_0$, request the last 2–3 s of IMU data:
 
 | Signal | Threshold | Meaning |
 |----------|-------------|-----------|
-| a, ω | Post-impact stillness | a - g small |
+| $a, \omega$ | Post-impact stillness | $|a-g|$ small |
 
 **Fusion logic:**
 ```kotlin
