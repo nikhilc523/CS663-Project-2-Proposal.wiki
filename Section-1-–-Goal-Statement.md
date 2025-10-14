@@ -55,13 +55,6 @@ SEND_SMS
 * Normal bending vs. true fall (for false-positive testing)
 * Posture monitoring while sitting or working at a desk
 
-**Example Diagram:**
-
-```
-images/input-sequence.png
-```
-
-*(Frame sequence showing a fall event.)*
 
 ---
 
@@ -87,13 +80,5 @@ images/input-sequence.png
 * **Audio Notification:** TextToSpeech API announces “Fall detected. Please confirm if you are okay.”
 * **Vibration Pattern:** Single buzz = slouch alert; Triple buzz = fall alert
 
-**Example Diagram:**
 
-```
-images/output-alert.png
-```
-
-*(Fall-alert dialog and message-flow illustration.)*
-
----
 
