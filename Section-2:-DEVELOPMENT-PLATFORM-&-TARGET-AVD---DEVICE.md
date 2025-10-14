@@ -1,5 +1,3 @@
-# Section 2 – Development Platform and Target AVD / Device
-
 ## Software Environment
 
 | Component | Specification / Version | Purpose |
