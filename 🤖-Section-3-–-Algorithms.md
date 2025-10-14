@@ -1,4 +1,3 @@
-# 🤖 Section 3 – Algorithms
 
 ## 3.1 🧭 Overview
 
@@ -20,13 +19,13 @@ Alert Workflow (Dialog + SMS + GPS)
 ```
 
 ### Components
-- **Pose Estimation:** MoveNet, BlazePose, RTMPose *(Extra Credit A: multiple models)*
+- **Pose Estimation:** MoveNet, BlazePose, RTMPose 
 - **Posture Analysis**
 - **Fall Detection Logic:** Rule-based FSM + optional LSTM temporal network
 - **Emergency Workflow:** SMS + GPS
-- **IMU Fusion:** Wear OS accelerometer/gyroscope *(Extra Credit C)*
-- **Cloud Model Training Documentation:** *(Extra Credit D)*
-- **Gemini-assisted GUI Generation:** *(Extra Credit E)*
+- **IMU Fusion:** Wear OS accelerometer/gyroscope 
+- **Cloud Model Training Documentation:** 
+- **Gemini-assisted GUI Generation:** 
 
 ---
 
@@ -50,7 +49,7 @@ $$
 \alpha = \arctan\!\left(\frac{y_{\text{neck}} - y_{\text{hip}}}{x_{\text{neck}} - x_{\text{hip}}}\right) \cdot \frac{180}{\pi}
 $$
 
-### Fine-Tuning (Extra Credit A + D)
+### Fine-Tuning 
 - Re-train MoveNet and RTMPose on a custom 2,000-frame dataset of staged falls and posture variations.  
 - Train on Google Cloud Vertex AI and publish setup docs for replication.  
 - Save best checkpoints → convert to `.tflite` using `tflite_convert`.
@@ -98,7 +97,7 @@ if (vHip < -0.28f && tiltDeg >= 65f && motionMag < 0.02f) {
 }
 ```
 
-### b. LSTM / Temporal Model (Extra Credit A)
+### b. LSTM / Temporal Model 
 Train an **LSTM** over 60-frame sequences of `[tilt, vHip, motion]` to predict fall vs non-fall probability.
 
 Architecture:  
@@ -121,7 +120,7 @@ Trigger alert when **$c > 0.8$**.
 
 ---
 
-## 3.5 ⌚ IMU Sensor Fusion (Wear OS Integration – Extra Credit C)
+## 3.5 ⌚ IMU Sensor Fusion (Wear OS Integration)
 
 When a visual fall candidate is detected at time $t_0$, request the last 2–3 s of IMU data:
 
@@ -162,12 +161,10 @@ Adds ~40% false-positive reduction in tests.
 - 2 retries  
 - Rate limit: ≥ 5 min between alerts  
 
-*(Extra Credit B: Integrate Google Cloud Vision for background map thumbnail)*
 
 ---
 
-## 3.7 ☁️ Cloud Training and Documentation (Extra Credit D)
-
+## 3.7 ☁️ Cloud Training and Documentation 
 - Dataset uploaded to **Google Cloud Storage (GCS)**.  
 - Training pipeline on **Vertex AI Workbench (GPU: T4)**.  
 - Documentation repo (`training-notes.md`) includes:
@@ -180,7 +177,7 @@ Shared publicly for reproducibility.
 
 ---
 
-## 3.8 🧠 Gemini Fine-Tuning and Mockups (Extra Credit E)
+## 3.8 🧠 Gemini Fine-Tuning and Mockups
 
 Gemini AI used to:
 - Generate **Figma-style GUI mockups** from text prompts.  
