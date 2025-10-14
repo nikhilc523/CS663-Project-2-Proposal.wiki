@@ -1,10 +1,3 @@
-Perfect — here’s **Section 2** rewritten in **strict `##` / `###` GitHub Wiki heading format** (no tables that break formatting, easy to paste directly and render cleanly).
-This style is consistent with GitHub Wiki Markdown and renders clearly without special styling issues.
-
----
-
-## Section 2: DEVELOPMENT PLATFORM & TARGET AVD / DEVICE
-
 The proposed application will be developed and tested using **Android Studio** with **TensorFlow Lite** integration for on-device pose estimation and fall detection.
 
 ---
@@ -34,7 +27,7 @@ The proposed application will be developed and tested using **Android Studio** w
 
 * **Samsung Galaxy S22 (Android 13):** Primary device for real-time testing and performance benchmarking
 * **Google Pixel 6 (Android 12):** Baseline test device for TensorFlow Lite inference speed
-* **Fossil Gen 6 Smartwatch (Wear OS 3.5):** Used for optional IMU fusion experiments (accelerometer + gyroscope)
+* **Samung Smartwatch (Wear OS 3.5):** Used for optional IMU fusion experiments (accelerometer + gyroscope)
 
 ---
 
@@ -56,10 +49,7 @@ The proposed application will be developed and tested using **Android Studio** w
 
 ---
 
-### Summary
 
-This section defines the full software and hardware setup for implementing and testing the posture monitoring and fall detection system.
-The development environment ensures efficient **on-device inference**, supports **real-time processing**, and integrates with **Wear OS** devices and emergency communication APIs.
 
 ---
 
