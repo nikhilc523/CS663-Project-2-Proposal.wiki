@@ -22,15 +22,6 @@ The system will:
 
 ---
 
-## Assistive Technology Classification
-
-| Category | Target Group | Problem Solved | Assistive Benefit |
-|-----------|---------------|----------------|------------------|
-| ✅ Approved Assistive Type | Senior Citizens | Fall injury risk & poor posture | Prevents accidents and automates emergency response |
-
-This project meets the “Assistive Technology for Senior Citizens” criteria under **Project 2 Mobile Imaging Research.**
-
----
 
 ## Key Features
 
