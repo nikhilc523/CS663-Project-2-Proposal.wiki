@@ -17,7 +17,7 @@
 - [Section 1 – Goal Statement](./Section-1-–-Goal-Statement)  
 - [Section 2 – Development Platform and Target AVD](./Section-2:-DEVELOPMENT-PLATFORM-&-TARGET-AVD---DEVICE)  
 - [Section 3 – Algorithms](./🤖-Section-3-–-Algorithms)  
-- [Section 4 – GUI interface](./Algo)  
+- [Section 4 – GUI interface](./Section-4:-GUI-INTERFACE)  
 
 
 ---
