@@ -22,8 +22,8 @@
 | **Inference Type** | Asynchronous background thread (ExecutorService) to avoid UI blocking |
 | **Model Formats** | `.tflite` MoveNet Lightning, BlazePose Full, and RTMPose converted from PyTorch |
 | **Hardware Acceleration** | Uses NNAPI and GPU delegates for phones with Adreno / Mali GPUs |
-| **Model Training / Fine-Tuning** | Conducted in Python using TensorFlow and Keras; custom fall dataset of ~2,000 frames *(Extra Credit A + D)* |
-| **Sequence Model** | Optional LSTM layer added for temporal reasoning *(Extra Credit A)* |
+| **Model Training / Fine-Tuning** | Conducted in Python using TensorFlow and Keras; custom fall dataset of ~2,000 frames  |
+| **Sequence Model** | Optional LSTM layer added for temporal reasoning  |
 
 ---
 
@@ -33,7 +33,7 @@
 |---------|-------------|------------------|-------|
 | **Google Pixel 6** | Android 12 | Tensor SoC / 8 GB | Primary benchmark device for FPS and latency |
 | **Samsung Galaxy S22** | Android 13 | Snapdragon 8 Gen 1 / 8 GB | Secondary test device for GPU delegate behavior |
-| **Fossil Gen 6 Wear OS Watch** | Wear OS 4 | Snapdragon Wear 4100+ | Streams IMU (accel + gyro) data for fusion testing *(Extra Credit C)* |
+| **Fossil Gen 6 Wear OS Watch** | Wear OS 4 | Snapdragon Wear 4100+ | Streams IMU (accel + gyro) data for fusion testing |
 | **Android Emulator (Pixel 5)** | API 31 x86_64 – 1080×2400 portrait | — | Used for functional testing and GUI layout validation |
 
 ---
@@ -48,8 +48,8 @@
 | **TextToSpeech API** | Converts alerts to audio for low-vision accessibility |
 | **Vibrator API** | Haptic feedback for posture/fall events |
 | **Wear OS Data Layer API** | Streams sensor data between watch and phone |
-| **ARCore Depth / MiDaS (optional)** | Depth estimation for fall-plane confirmation *(Extra Credit C)* |
-| **Gemini AI Toolkit (optional)** | Used for auto-generating UI mockups *(Extra Credit E)* |
+| **ARCore Depth / MiDaS (optional)** | Depth estimation for fall-plane confirmation  |
+| **Gemini AI Toolkit (optional)** | Used for auto-generating UI mockups |
 
 ---
 
