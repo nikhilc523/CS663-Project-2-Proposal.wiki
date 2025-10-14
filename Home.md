@@ -1,4 +1,4 @@
-# 🧾 CS663 – Project 2 Proposal  
+# CS663 – Project 2 Proposal  
 ### **Mobile: Posture Monitoring & Real-Time Fall Detection with Emergency Contact Alerts**
 
 **Team Members:**  
@@ -12,7 +12,7 @@
 
 ---
 
-## 📚 Table of Contents
+## Table of Contents
 
 - [Section 1 – Goal Statement](./Section-1-–-Goal-Statement)  
 - [Section 2 – Development Platform and Target AVD](./Section-2:-DEVELOPMENT-PLATFORM-&-TARGET-AVD---DEVICE)  
