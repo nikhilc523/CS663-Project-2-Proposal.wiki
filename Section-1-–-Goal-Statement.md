@@ -82,9 +82,8 @@ This section describes the categories of visual and sensor inputs the system pro
 
 - **Description:** Baseline posture used for calibration.  
 - **Pose Characteristics:** Torso vertical (≈ 0°), minimal movement.  
-- **Purp
+- **Purpose:** Serves as the reference for all posture comparisons.
 <img width="1024" height="1536" alt="Copilot_20251020_230422" src="https://github.com/user-attachments/assets/0e9835bb-a0d5-4c00-b40b-e011fe76ae9b" />
-ose:** Serves as the reference for all posture comparisons.
 
 ---
 
@@ -93,6 +92,7 @@ ose:** Serves as the reference for all posture comparisons.
 - **Description:** User seated with torso angle ≈ 20–25° from vertical.  
 - **Computation:** System measures shoulder–hip alignment deviation.  
 - **Action:** Generates gentle “Sit upright” feedback when threshold > 15°.
+
 <img width="1024" height="1024" alt="Copilot_20251020_224152" src="https://github.com/user-attachments/assets/ea130c05-82ae-4588-b7dd-6a7c7e94baab" />
 
 ---
@@ -102,6 +102,7 @@ ose:** Serves as the reference for all posture comparisons.
 - **Description:** Two-frame sequence representing a controlled descent → stable seated posture.  
 - **Key Metrics:** Torso angle < 15°, hip descent velocity moderate (≈ 0.8 s total).  
 - **Classification:** Intentional movement, not a fall.
+
 <img width="1024" height="1024" alt="Copilot_20251020_224148" src="https://github.com/user-attachments/assets/b8175db2-503f-47e7-9a62-bd59eabf52d4" />
 
 ---
@@ -114,6 +115,7 @@ ose:** Serves as the reference for all posture comparisons.
   - Hip velocity > 0.8 m/s  
   - Stillness ≥ 12 frames  
 - **Result:** 
+
 <img width="1536" height="1024" alt="Copilot_20251020_225303" src="https://github.com/user-attachments/assets/90b79cb6-3700-475b-8b9b-d135de58f847" />
 Triggers emergency workflow (SMS/GPS alert).
 
@@ -124,6 +126,7 @@ Triggers emergency workflow (SMS/GPS alert).
 - **Description:** Only partial body visible (e.g., behind desk).  
 - **Processing:** Visible joints weighted by confidence scores.  
 - **Estimation:** Hidden joints inferred through spatial interpolation.
+
 <img width="1024" height="1536" alt="Copilot_20251020_230016" src="https://github.com/user-attachments/assets/904c4746-4536-4807-8a04-6efb694dd2d4" />
 
 ---
@@ -132,9 +135,8 @@ Triggers emergency workflow (SMS/GPS alert).
 
 - **Scenario:** Multiple skeletons detected simultaneously.  
 - **Selection Logic:** Highest (confidence × proximity) score identifies primary subject.  
-- **Beha
+- **Behavior:** Non-primary subjects are dimmed or ignored to reduce interference.
 <img width="1024" height="1536" alt="Copilot_20251020_224354" src="https://github.com/user-attachments/assets/9c9d03dc-7ebe-476e-8a03-eb98b6ffd2f8" />
-vior:** Non-primary subjects are dimmed or ignored to reduce interference.
 
 ---
 
