@@ -49,7 +49,9 @@ Each frame produces up to 33 landmarks, e.g.:
 
 ### Equation Example
 
-αₜ = arctan((y_neck - y_hip) / (x_neck - x_hip)) × 180 / π
+$$
+\alpha = \arctan\!\left(\frac{y_{\text{neck}} - y_{\text{hip}}}{x_{\text{neck}} - x_{\text{hip}}}\right) \cdot \frac{180}{\pi}
+$$
 
 This gives the torso tilt angle (α) at each frame.  
 We compute such values for every frame and feed them into our LSTM model later.
