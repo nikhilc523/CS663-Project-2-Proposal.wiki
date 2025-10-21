@@ -195,10 +195,35 @@ Reduces false positives by ≈ 40 %.
 
 ## 3.8 ☁️ Cloud Training (Extra Credit D)
 
-Upload dataset + features to Google Cloud Storage.  
-Train LSTM on Vertex AI GPU (T4).  
-Log accuracy, precision, recall, and export `.tflite`.  
-Publish `training-notes.md` with reproducibility steps.
+This subsection proposes training our fall-detection LSTM model on **Google Cloud Vertex AI** to satisfy the *Extra Credit D* requirement for cloud-based training and documentation.
+
+## Planned Workflow
+
+```
+Datasets (URFD, Le2i, Custom) 
+   → Pose Extraction / Feature Computation 
+   → Upload to Google Cloud Storage 
+   → Vertex AI Workbench (GPU) 
+   → Train LSTM Model 
+   → Export TFLite → Android App
+```
+
+## Setup Overview
+
+| Item | Setting |
+|------|----------|
+| **Project** | fall-detection-ai |
+| **Region** | us-central1 |
+| **Environment** | Vertex AI (TensorFlow 2.15 / Python 3.11 / T4 GPU) |
+| **Storage** | gs://fall-detection-data |
+| **Output** | lstm_fp16.tflite |
+
+
+
+## Planned Training
+
+Model: **LSTM(64) → Dense(32) → Sigmoid**, trained with **focal loss** and **Adam optimizer**.  
+After training, the model will be converted to **TensorFlow Lite (.tflite)** and deployed for on-device inference testing.
 
 ---
 
