@@ -228,9 +228,103 @@ Publish `training-notes.md` with reproducibility steps.
 
 ## 3.9 🧠 Gemini AI for GUI & Mockups (Extra Credit E)
 
-Use Gemini to create Apple-style mockups for the 5 screens.  
-Use Gemini text-to-image for explanatory diagrams (above).  
-Plan future Gemini fine-tuning for auto-pose annotation.
+Gemini AI is integrated into our system as an intelligent personalization and feedback layer that enhances both user experience and developer insight.  
+This integration leverages the **Gemini 1.5 Flash API (Vertex AI)** to analyze anonymized posture and fall statistics and to generate adaptive suggestions, explanations, and coaching prompts — all without ever transmitting raw images or personal video data.
+
+## 🧩 Purpose
+
+While the TensorFlow Lite (CNN + LSTM) pipeline performs real-time detection, **Gemini adds higher-level reasoning and contextual understanding** to the system.  
+This hybrid design demonstrates how generative AI can complement embedded deep learning in assistive technology.
+
+---
+
+## ⚙️ Integration Architecture
+
+```
+App Logs / User Metrics
+      ↓
+Anonymized Numerical Summary (angles, velocities, events)
+      ↓
+Gemini API (Text-based Request)
+      ↓
+Adaptive Recommendations / Natural-Language Feedback
+      ↓
+Displayed in Settings / Logs Screen
+```
+
+---
+
+## 🧠 Use Case 1 – Adaptive Threshold Tuner
+
+Gemini analyzes weekly fall/posture statistics and recommends updated sensitivity thresholds for better accuracy.  
+This enables the app to self-optimize over time based on user behavior.
+
+**Example Prompt Sent to Gemini:**
+
+> User: active senior, average torso tilt 12°, 2 false alerts/week,  
+> mean fall velocity −0.22 normalized units.  
+> Suggest updated thresholds (V_min, angle, stillness) to reduce false positives.
+
+**Gemini Response Example:**
+
+> “Increase minimum velocity threshold to 0.30 and stillness window to 15 frames.  
+> Maintain torso angle threshold at 65° for reliable detection.”
+
+The app then displays Gemini’s recommendations in the **Settings → Gemini Suggestions** section for the user or caregiver to review and apply.
+
+---
+
+## 💬 Use Case 2 – Safety Coach Feedback
+
+Gemini provides weekly motivational summaries for the user, promoting better posture habits and reinforcing safety awareness.
+
+**Example Prompt:**
+
+> Analyze posture log: average torso angle 18°, 3 slouch alerts/hour, 0 falls.  
+> Give short motivational advice for improving posture.
+
+**Gemini Response Example:**
+
+> “Your posture was good 80 % of the time this week!  
+> Try adjusting your chair height and taking short breaks every 30 minutes to reduce slouching.”
+
+This conversational feedback supports the assistive-health nature of the project, making the app feel more personal and engaging.
+
+---
+
+## 🔐 Privacy & Safety
+
+- Only numerical summaries (angles, velocities, counts) are sent — **never images or identifiable data**.  
+- All Gemini calls occur asynchronously and on-demand, with **explicit user consent**.  
+- No continuous streaming or data retention.  
+- Ensures compliance with **privacy and ethical AI guidelines**.
+
+---
+
+## 🧰 Implementation Details
+
+| Component | Implementation |
+|------------|----------------|
+| API | Google Vertex AI – Gemini 1.5 Flash |
+| Language | Python (backend scripts) + Kotlin (Android client) |
+| Integration Point | Post-processing stage (weekly summary or user request) |
+| Output | Text recommendations and explanations |
+| Storage | Cached locally in `/data/data/com.app/files/gemini_logs/` |
+
+### Kotlin Pseudo-Code Example
+
+```kotlin
+fun requestGeminiSuggestions(stats: String) {
+    val prompt = """
+        Analyze posture and fall statistics:
+        $stats
+        Suggest threshold or behavioral improvements.
+    """.trimIndent()
+
+    val response = geminiClient.generateText(prompt)
+    updateUiWithGeminiResponse(response.outputText)
+}
+```
 
 ---
 
