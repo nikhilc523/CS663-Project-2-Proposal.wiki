@@ -79,7 +79,8 @@ We compute three main dynamic quantities that define a fall:
 - **Torso tilt (α)** – how horizontal the body becomes.  
 - **Motion magnitude (m)** – whether the person stops moving after descent.
 
-**Save as:** `images/fall_stages.png`
+<img width="1024" height="1024" alt="Gemini_Generated_Image_uy9hfnuy9hfnuy9h" src="https://github.com/user-attachments/assets/c0c3bd98-e6f8-4999-8fb3-3c9472bf6210" />
+
 
 ---
 
@@ -152,6 +153,7 @@ After training, we export the model to `.tflite` for mobile inference.
 | 46–60 | Impact + Stillness | α≈90°, m≈0 |
 
 This pattern — sharp velocity drop + horizontal angle + stillness — is what the LSTM learns to identify as a fall event.
+<img width="1024" height="1024" alt="Gemini_Generated_Image_oto8ocoto8ocoto8" src="https://github.com/user-attachments/assets/7f83686f-decf-4d97-94dd-cfe4221d82c1" />
 
 
 This LSTM model is the core recognition layer we built and trained, meeting the project requirement of developing our own deep-learning network.
