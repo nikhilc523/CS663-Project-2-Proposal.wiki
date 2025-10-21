@@ -153,11 +153,6 @@ After training, we export the model to `.tflite` for mobile inference.
 
 This pattern — sharp velocity drop + horizontal angle + stillness — is what the LSTM learns to identify as a fall event.
 
-### 🎨 Gemini Image Prompt #3 — “LSTM Input Visualization”
-
-**Validation accuracy:** ~95 %  
-**Precision / Recall / F1:** ≥ 0.9  
-**On-device latency:** 8 ms per inference (FP16)
 
 This LSTM model is the core recognition layer we built and trained, meeting the project requirement of developing our own deep-learning network.
 
