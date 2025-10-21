@@ -47,6 +47,7 @@ Each frame produces up to 33 landmarks, e.g.:
 (x_{\text{neck}}, y_{\text{neck}}), (x_{\text{Lhip}}, y_{\text{Lhip}}), (x_{\text{Rhip}}, y_{\text{Rhip}}), \dots
 \]
 
+
 ### Equation Example
 
 $$
