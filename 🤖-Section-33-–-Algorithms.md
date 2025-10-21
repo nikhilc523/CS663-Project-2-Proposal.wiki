@@ -4,7 +4,7 @@ This project combines existing deep-learning pose estimation networks (CNNs) wit
 
 We clearly separate what is pre-trained and what we build ourselves:
 
-| Layer | Model | Who built / trained it | 
+| Layer | Model | Who built / trained it | Purpose |
 |--------|--------|------------------------|----------|
 | Pose Backbone (MoveNet / BlazePose / RTMPose) | Pre-trained CNN (Google / MMPose) | Extract body joint keypoints from each frame (x, y, confidence) |
 | Feature Engineering Layer | Our custom scripts | Convert raw coordinates into numerical motion features (angles, velocity, symmetry) |
