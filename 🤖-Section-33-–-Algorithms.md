@@ -43,7 +43,9 @@ Our innovation happens after this stage.
 
 Each frame produces up to 33 landmarks, e.g.:
 
-[(x_neck, y_neck), (x_Lhip, y_Lhip), (x_Rhip, y_Rhip), ...]
+\[
+(x_{\text{neck}}, y_{\text{neck}}), (x_{\text{Lhip}}, y_{\text{Lhip}}), (x_{\text{Rhip}}, y_{\text{Rhip}}), \dots
+\]
 
 ### Equation Example
 
