@@ -294,7 +294,6 @@ This conversational feedback supports the assistive-health nature of the project
 - No continuous streaming or data retention.  
 - Ensures compliance with **privacy and ethical AI guidelines**.
 
-
 ## 🧰 Implementation Details
 
 | Component | Implementation |
