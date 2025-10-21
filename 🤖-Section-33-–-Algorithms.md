@@ -193,7 +193,7 @@ Reduces false positives by ≈ 40 %.
 
 ---
 
-## 3.8 ☁️ Cloud Training (Extra Credit D)
+## 3.8 ☁️ Cloud Training
 
 This subsection proposes training our fall-detection LSTM model on **Google Cloud Vertex AI** to satisfy the *Extra Credit D* requirement for cloud-based training and documentation.
 
