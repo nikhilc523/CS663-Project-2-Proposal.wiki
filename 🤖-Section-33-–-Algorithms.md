@@ -236,7 +236,6 @@ This integration leverages the **Gemini 1.5 Flash API (Vertex AI)** to analyze a
 While the TensorFlow Lite (CNN + LSTM) pipeline performs real-time detection, **Gemini adds higher-level reasoning and contextual understanding** to the system.  
 This hybrid design demonstrates how generative AI can complement embedded deep learning in assistive technology.
 
----
 
 ## ⚙️ Integration Architecture
 
@@ -252,7 +251,6 @@ Adaptive Recommendations / Natural-Language Feedback
 Displayed in Settings / Logs Screen
 ```
 
----
 
 ## 🧠 Use Case 1 – Adaptive Threshold Tuner
 
@@ -272,7 +270,6 @@ This enables the app to self-optimize over time based on user behavior.
 
 The app then displays Gemini’s recommendations in the **Settings → Gemini Suggestions** section for the user or caregiver to review and apply.
 
----
 
 ## 💬 Use Case 2 – Safety Coach Feedback
 
@@ -290,8 +287,6 @@ Gemini provides weekly motivational summaries for the user, promoting better pos
 
 This conversational feedback supports the assistive-health nature of the project, making the app feel more personal and engaging.
 
----
-
 ## 🔐 Privacy & Safety
 
 - Only numerical summaries (angles, velocities, counts) are sent — **never images or identifiable data**.  
@@ -299,7 +294,6 @@ This conversational feedback supports the assistive-health nature of the project
 - No continuous streaming or data retention.  
 - Ensures compliance with **privacy and ethical AI guidelines**.
 
----
 
 ## 🧰 Implementation Details
 
