@@ -1,4 +1,4 @@
-## 3.1 🧭 Overview
+## 3.1 Overview
 
 This project combines existing deep-learning pose estimation networks (CNNs) with a new, self-trained temporal classification model (LSTM) and multi-sensor fusion to detect posture and falls directly on an Android smartphone.
 
@@ -29,7 +29,7 @@ Emergency Workflow (Dialog → SMS + GPS)
 
 ---
 
-## 3.2 📸 Pose Estimation – Existing CNN Backbone
+## 3.2 Pose Estimation – Existing CNN Backbone
 
 We use pre-trained pose estimation networks only as feature extractors.  
 These CNNs are not trained or modified; they provide the (x, y, confidence) coordinates of each joint.  
@@ -52,16 +52,9 @@ Each frame produces up to 33 landmarks, e.g.:
 This gives the torso tilt angle (α) at each frame.  
 We compute such values for every frame and feed them into our LSTM model later.
 
-### 🎨 Gemini Image Prompt #1 — “Pose Extraction Visualization”
-
-**Prompt:**  
-“Generate an illustration showing a live camera feed of a person standing, with white stick-figure keypoints (head, shoulders, hips, knees, ankles) connected by thin lines. Label them (x, y, confidence). Add arrows showing that these coordinates are sent to the next stage called Feature Engineering. The background should look like an Android mobile app screen, clean Apple-style.”
-
-**Save as:** `images/pose_extraction.png`
-
 ---
 
-## 3.3 🧮 Feature Engineering – Our Motion Feature Layer
+## 3.3 Feature Engineering – Our Motion Feature Layer
 
 From the keypoints, we compute time-series signals that represent human motion numerically.  
 These act as the inputs to our LSTM network.
@@ -81,31 +74,19 @@ We compute three main dynamic quantities that define a fall:
 - **Torso tilt (α)** – how horizontal the body becomes.  
 - **Motion magnitude (m)** – whether the person stops moving after descent.
 
-### 🎨 Gemini Image Prompt #2 — “Fall Phase Illustration”
-
-**Prompt:**  
-“Generate a 4-step illustration of a human figure (stick style) showing:
-
-1. Standing upright (α=0°).  
-2. Tilting forward (α=40°, moderate velocity).  
-3. Falling (α=80°, high velocity downward arrow).  
-4. Lying flat (α=90°, motion magnitude ≈ 0).  
-
-Add captions: Stage 1–Standing, Stage 2–Tilt, Stage 3–Fall, Stage 4–Stillness. Use simple flat colors on white background.”
-
 **Save as:** `images/fall_stages.png`
 
 ---
 
-## 3.4 🧠 Our LSTM Classifier – The Model We Train
+## 3.4 Our LSTM Classifier – The Model We Train
 
-### 📌 Why We Built This
+### Why We Built This
 
 A fall is not a static image — it’s a temporal pattern: standing → descending → still.  
 Existing CNN pose models can’t understand how joints move over time.  
 Our contribution is designing and training an LSTM (Long Short-Term Memory) network that learns these motion sequences numerically.
 
-### 🧮 Input Representation
+### Input Representation
 
 Each sample = 60 frames (~2 seconds) of data.  
 Each frame = 10 features [α, h, v, m, s, joint angles, …].
@@ -113,7 +94,7 @@ Each frame = 10 features [α, h, v, m, s, joint angles, …].
 **Input tensor shape:** (60, 10)  
 **Output:** probability of “fall” (1) or “no fall” (0).
 
-### 🧩 Model Architecture
+### Model Architecture
 
 ```
 Masking → LSTM(64) → Dropout(0.3)
@@ -169,11 +150,6 @@ This pattern — sharp velocity drop + horizontal angle + stillness — is what 
 
 ### 🎨 Gemini Image Prompt #3 — “LSTM Input Visualization”
 
-**Prompt:**  
-“Create an educational diagram showing a 2D plot with 60 frames on the x-axis and three curves: torso angle (α), hip height (h), and velocity (v). Show how α increases, h decreases, and v drops sharply in the middle. Label them Stage 1–4 (Stand, Tilt, Fall, Stillness). Add a note ‘LSTM learns this temporal pattern’. Clean academic style.”
-
-**Save as:** `images/lstm_sequence_pattern.png`
-
 **Validation accuracy:** ~95 %  
 **Precision / Recall / F1:** ≥ 0.9  
 **On-device latency:** 8 ms per inference (FP16)
@@ -226,18 +202,18 @@ Publish `training-notes.md` with reproducibility steps.
 
 ---
 
-## 3.9 🧠 Gemini AI for GUI & Mockups (Extra Credit E)
+## 3.9 🧠 Gemini AI Integration
 
 Gemini AI is integrated into our system as an intelligent personalization and feedback layer that enhances both user experience and developer insight.  
 This integration leverages the **Gemini 1.5 Flash API (Vertex AI)** to analyze anonymized posture and fall statistics and to generate adaptive suggestions, explanations, and coaching prompts — all without ever transmitting raw images or personal video data.
 
-## 🧩 Purpose
+## Purpose
 
 While the TensorFlow Lite (CNN + LSTM) pipeline performs real-time detection, **Gemini adds higher-level reasoning and contextual understanding** to the system.  
 This hybrid design demonstrates how generative AI can complement embedded deep learning in assistive technology.
 
 
-## ⚙️ Integration Architecture
+## Integration Architecture
 
 ```
 App Logs / User Metrics
@@ -252,7 +228,7 @@ Displayed in Settings / Logs Screen
 ```
 
 
-## 🧠 Use Case 1 – Adaptive Threshold Tuner
+## Use Case 1 – Adaptive Threshold Tuner
 
 Gemini analyzes weekly fall/posture statistics and recommends updated sensitivity thresholds for better accuracy.  
 This enables the app to self-optimize over time based on user behavior.
@@ -271,7 +247,7 @@ This enables the app to self-optimize over time based on user behavior.
 The app then displays Gemini’s recommendations in the **Settings → Gemini Suggestions** section for the user or caregiver to review and apply.
 
 
-## 💬 Use Case 2 – Safety Coach Feedback
+## Use Case 2 – Safety Coach Feedback
 
 Gemini provides weekly motivational summaries for the user, promoting better posture habits and reinforcing safety awareness.
 
@@ -287,7 +263,7 @@ Gemini provides weekly motivational summaries for the user, promoting better pos
 
 This conversational feedback supports the assistive-health nature of the project, making the app feel more personal and engaging.
 
-## 🔐 Privacy & Safety
+## Privacy & Safety
 
 - Only numerical summaries (angles, velocities, counts) are sent — **never images or identifiable data**.  
 - All Gemini calls occur asynchronously and on-demand, with **explicit user consent**.  
